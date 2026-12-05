@@ -153,3 +153,7 @@ Revisá:
 ## Entrega (cuando el cliente compra)
 - Borrar la línea `<meta name="robots" content="noindex, nofollow">` de `index.html`.
 - Completar `credito` en `datos.js` solo si el cliente acepta.
+
+## Logo (opcional)
+
+`datos.logo = { src: "img/logo-m.png", claro: "img/logo-m-claro.png" }` pone el símbolo junto al nombre en la cabecera y el pie. `claro` es la versión para fondos oscuros. Usar PNG transparente, cuadrado, de unos 256 px. Sin `logo`, queda solo el nombre.

@@ -59,6 +59,8 @@ window.NEGOCIO = {
     acento:  { familia: "Pinyon Script", google: "Pinyon+Script", respaldo: "cursive" }
   },
 
+  logo: { src: "img/logo-m.png", claro: "img/logo-m-claro.png" },
+
   portada: {
     titular: "Liso, sano\ny sin frizz",
     subtitulo: "Keratina, taninoplastia y bótox capilar adaptados a tu pelo.\nAntes de empezar te decimos qué resultado vas a tener.",

@@ -199,6 +199,15 @@ body.en-hero .cabecera .btn { background: color-mix(in srgb, #fff 14%, transpare
   .marca { font-size: 20px; }
 }
 
+.marca { display: inline-flex; align-items: center; gap: 10px; }
+.simbolo { display: grid; flex: none; width: 46px; height: 46px; }
+.simbolo img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
+.simbolo .claro { opacity: 0; }
+body.en-hero .cabecera .simbolo img, body.oscuro .simbolo img { opacity: 0; }
+body.en-hero .cabecera .simbolo .claro, body.oscuro .simbolo .claro { opacity: 1; }
+.pie-marca .simbolo { width: 64px; height: 64px; }
+@media (max-width: 900px) { .cabecera .simbolo { width: 38px; height: 38px; } .cabecera .marca { gap: 7px; font-size: 18px; } }
+
 /* Riel lateral: un punto por sección, el actual se alarga */
 .recorrido { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bg) 70%, transparent)); position: fixed; right: 18px; top: 50%; translate: 0 -50%; z-index: 44; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; color: var(--fg); transition: color .5s, opacity .5s; }
 .recorrido a { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 22px; height: 14px; }

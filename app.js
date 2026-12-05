@@ -169,6 +169,13 @@
     return `<${etiqueta} class="cifra${esNota ? ' destacada' : ''}" data-aparece>${extra}<b>${esc(x.valor)}</b><span>${esc(x.texto)}</span>${enlaza ? `<em>${esNota ? 'Ver opiniones' : 'Léelas aquí'}</em>` : ''}</${enlaza ? 'a' : 'div'}>`;
   }
 
+  // Símbolo del logo (opcional): datos.logo = { src, claro } junto al nombre.
+  // `claro` es la variante para fondos oscuros.
+  function simbolo() {
+    if (!d.logo?.src) return '';
+    return `<span class="simbolo" aria-hidden="true"><img src="${esc(d.logo.src)}" alt=""><img class="claro" src="${esc(d.logo.claro || d.logo.src)}" alt=""></span>`;
+  }
+
   const menu = [
     servItems.length && ['#servicios', d.menu?.servicios || 'Servicios'],
     sob.titulo && ['#nosotros', d.menu?.nosotros || 'Nosotros'],
@@ -188,7 +195,7 @@
   <header class="cabecera">
     <div class="wrap">
       <div class="cabecera-caja">
-        <a class="marca" href="#inicio">${esc(d.nombre)}</a>
+        <a class="marca" href="#inicio">${simbolo()}${esc(d.nombre)}</a>
         <nav class="menu" aria-label="Secciones">${menu}</nav>
         <a class="btn" href="${linkWa}" target="_blank" rel="noopener">${btnTexto(botonCita)}</a>
       </div>
@@ -348,7 +355,7 @@
   <footer class="pie">
     <div class="wrap">
       <div class="pie-grid">
-        <div class="pie-marca"><a class="marca" href="#inicio">${esc(d.nombre)}</a>${d.lugar ? `<p>${esc(d.lugar)}</p>` : ''}</div>
+        <div class="pie-marca"><a class="marca" href="#inicio">${simbolo()}${esc(d.nombre)}</a>${d.lugar ? `<p>${esc(d.lugar)}</p>` : ''}</div>
         ${c.direccion ? `<div class="pie-col"><span class="pie-tit">Dónde</span><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapa || c.direccion)}" target="_blank" rel="noopener">${esc(c.direccion)}</a></div>` : ''}
         ${lista(d.horario).length ? `<div class="pie-col"><span class="pie-tit">Horario</span>${d.horario.map(h => `<span class="fila-h"><span>${esc(h.texto)}</span><span>${esc(h.horas)}</span></span>`).join('')}</div>` : ''}
         <div class="pie-col"><span class="pie-tit">Contacto</span>
